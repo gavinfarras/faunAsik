@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>faunAsik | Jelajahi Fauna Unik</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+@font-face{
+font-family:'Bubble';
+src:url('webfonts/bubble');
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:white;
+overflow-x:hidden;
+color:#222;
+}
+
+/* ANIMATION */
+
+.fade-up{
+opacity:0;
+transform:translateY(50px);
+animation:fadeUp 1s ease forwards;
+}
+
+.delay1{
+animation-delay:0.3s;
+}
+
+.delay2{
+animation-delay:0.6s;
+}
+
+.delay3{
+animation-delay:0.9s;
+}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:110px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 8%;
+
+background:
+linear-gradient(
+rgba(255,255,255,0.7),
+rgba(255,255,255,0.7)
+),
+
+url('img/navbar1.png');
+
+background-size:cover;
+background-position:center;
+
+backdrop-filter:blur(8px);
+
+z-index:1000;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+font-size:34px;
+font-weight:700;
+color:#078D70;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+
+position:relative;
+text-decoration:none;
+color:#555;
+
+font-weight:600;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+transition:0.4s;
+
+display:inline-block;
+
+}
+
+nav ul li a:hover{
+
+background:#078D70;
+
+color:white;
+
+box-shadow:
+0 5px 15px rgba(7,141,112,0.3);
+
+transform:translateY(-2px);
+
+}
+
+nav ul li a.active{
+
+background:#078D70;
+
+color:white !important;
+
+box-shadow:
+0 5px 15px rgba(7,141,112,0.35);
+
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:
+linear-gradient(rgba(255,255,255,0.65),rgba(255,255,255,0.75)),
+url('img/bawahlaut.jpg');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-size:110px;
+font-family:'Bubble';
+color:#078D70;
+animation:glow 1.5s infinite alternate;
+
+letter-spacing:3px;
+text-transform:uppercase;
+
+text-shadow:
+0 0 10px rgba(38,206,170,0.5),
+0 0 20px rgba(80,73,204,0.3);
+
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px rgba(38,206,170,0.2);
+}
+to{
+text-shadow:0 0 30px rgba(80,73,204,0.3);
+}
+}
+
+.hero p{
+max-width:850px;
+margin:auto;
+margin-top:25px;
+font-size:22px;
+line-height:2;
+color:#333;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:40px;
+padding:18px 40px;
+background:#078D70;
+border-radius:50px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.4s;
+}
+
+.hero-btn:hover{
+background:#26CEAA;
+transform:translateY(-5px);
+}
+
+
+/* SECTION */
+
+.section{
+padding:110px 8%;
+}
+
+.section-title{
+font-size:55px;
+text-align:center;
+margin-bottom:70px;
+color:#078D70;
+}
+
+/* =========================
+SLIDER MODERN
+========================= */
+
+.faunaSwiper{
+width:100%;
+padding-top:30px;
+padding-bottom:90px;
+overflow:hidden;
+}
+
+.swiper-wrapper{
+align-items:stretch;
+}
+
+.swiper-slide{
+display:flex;
+justify-content:center;
+height:auto;
+}
+
+/* CARD */
+
+.card{
+width:100%;
+max-width:360px;
+background:white;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+transition:0.5s;
+border:1px solid rgba(0,0,0,0.04);
+position:relative;
+}
+
+.card:hover{
+transform:
+translateY(-15px)
+scale(1.02);
+}
+
+/* IMAGE */
+
+.card-image{
+overflow:hidden;
+height:250px;
+}
+
+.card-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.6s;
+display:block;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+/* CONTENT */
+
+.card-content{
+padding:28px;
+}
+
+.tag{
+display:inline-block;
+padding:8px 18px;
+background:#E9FFFA;
+color:#078D70;
+border-radius:50px;
+font-size:13px;
+font-weight:600;
+margin-bottom:18px;
+}
+
+.card-content h3{
+font-size:30px;
+margin-bottom:15px;
+color:#078D70;
+}
+
+.card-content p{
+font-size:15px;
+line-height:2;
+color:#555;
+}
+
+/* BUTTON */
+
+.swiper-button-next,
+.swiper-button-prev{
+
+width:58px;
+height:58px;
+
+border-radius:50%;
+background:white;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,0.12);
+
+color:#078D70;
+
+transition:0.3s;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover{
+
+background:#078D70;
+color:white;
+
+transform:scale(1.1);
+
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after{
+font-size:20px;
+font-weight:bold;
+}
+
+/* BULLET */
+
+.swiper-pagination{
+bottom:15px !important;
+}
+
+.swiper-pagination-bullet{
+width:12px;
+height:12px;
+background:#26CEAA;
+opacity:0.4;
+transition:0.3s;
+}
+
+.swiper-pagination-bullet-active{
+width:35px;
+border-radius:20px;
+background:#5049CC;
+opacity:1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.card{
+max-width:300px;
+}
+
+.card-content h3{
+font-size:24px;
+}
+
+.card-image{
+height:220px;
+}
+
+.swiper-button-next,
+.swiper-button-prev{
+display:none;
+}
+
+}
+
+/* INFO GRID */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.info-box{
+padding:40px;
+border-radius:28px;
+background:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.05);
+transition:0.3s;
+}
+
+.info-box:hover{
+transform:translateY(-8px);
+}
+
+.info-box h3{
+font-size:28px;
+margin-bottom:20px;
+color:#078D70;
+}
+
+.info-box p{
+line-height:2;
+color:#444;
+}
+
+/* FORM */
+
+.form-section{
+margin-top:80px;
+padding:60px;
+background:#F7FFFC;
+border-radius:35px;
+}
+
+.form-section h2{
+font-size:45px;
+margin-bottom:20px;
+color:#078D70;
+}
+
+.form-section p{
+margin-bottom:30px;
+line-height:2;
+}
+
+.form-section input,
+.form-section textarea{
+width:100%;
+padding:18px;
+margin-top:18px;
+border-radius:16px;
+border:1px solid #ddd;
+font-size:16px;
+font-family:'Poppins',sans-serif;
+}
+
+.form-section button{
+margin-top:25px;
+padding:16px 35px;
+border:none;
+border-radius:50px;
+background:#078D70;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.form-section button:hover{
+background:#5049CC;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:100px;
+padding:60px 8%;
+background:#078D70;
+color:white;
+text-align:center;
+line-height:2;
+}
+
+footer h3{
+font-size:32px;
+margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:60px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.section-title{
+font-size:38px;
+}
+
+.card{
+min-width:300px;
+}
+
+nav ul{
+gap:15px;
+font-size:14px;
+}
+
+}
+
+/* SWIPER */
+
+.swiper{
+padding-top:20px;
+padding-bottom:70px;
+}
+
+.swiper-slide{
+display:flex;
+justify-content:center;
+}
+
+.swiper-button-next,
+.swiper-button-prev{
+color:#078D70;
+}
+
+.swiper-pagination-bullet{
+background:#078D70;
+opacity:0.5;
+}
+
+.swiper-pagination-bullet-active{
+opacity:1;
+background:#5049CC;
+}
+
+/* CARD */
+
+.card{
+width:350px;
+background:white;
+border-radius:30px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card-content h3{
+font-size:28px;
+margin-bottom:15px;
+color:#078D70;
+}
+
+.card-content p{
+line-height:1.9;
+color:#444;
+}
+
+</style>
+</head>
+
+<link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+
+<script>
+
+const sections = document.querySelectorAll("section, div[id]");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+function activeMenu(){
+
+let current = "home";
+
+sections.forEach(section => {
+
+const sectionTop = section.offsetTop;
+
+if(pageYOffset >= sectionTop - 200){
+current = section.getAttribute("id");
+}
+
+});
+
+navLinks.forEach(link => {
+
+link.classList.remove("active");
+
+if(link.getAttribute("href") === "#" + current){
+link.classList.add("active");
+}
+
+});
+
+}
+
+window.addEventListener("scroll", activeMenu);
+
+window.addEventListener("load", activeMenu);
+
+</script>
+
+<script>
+
+const sections = document.querySelectorAll("section, div[id]");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+function activeMenu(){
+
+let current = "home";
+
+sections.forEach(section => {
+
+const sectionTop = section.offsetTop;
+
+if(pageYOffset >= sectionTop - 200){
+current = section.getAttribute("id");
+}
+
+});
+
+navLinks.forEach(link => {
+
+link.classList.remove("active");
+
+if(link.getAttribute("href") === "#" + current){
+link.classList.add("active");
+}
+
+});
+
+}
+
+window.addEventListener("scroll", activeMenu);
+
+window.addEventListener("load", activeMenu);
+
+</script>
+
+<script>
+
+const sections = document.querySelectorAll("section, div[id]");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+navLinks.forEach(link => {
+
+link.addEventListener("click", () => {
+
+const target = link.getAttribute("data-target");
+
+document.getElementById(target).scrollIntoView({
+behavior: "smooth"
+});
+
+});
+
+});
+
+function activeMenu(){
+
+let current = "home";
+
+sections.forEach(section => {
+
+const sectionTop = section.offsetTop;
+
+if(pageYOffset >= sectionTop - 200){
+current = section.getAttribute("id");
+}
+
+});
+
+navLinks.forEach(link => {
+
+link.classList.remove("active");
+
+if(link.getAttribute("data-target") === current){
+link.classList.add("active");
+}
+
+});
+
+}
+
+window.addEventListener("scroll", activeMenu);
+
+window.addEventListener("load", activeMenu);
+
+</script>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="fade-up">
+
+<div class="logo">
+faunAsik
+</div>
+
+<ul>
+<li><a href="#home">Beranda</a></li>
+<li><a href="#fauna">Koleksi Fauna</a></li>
+<li><a href="#tentang">Seputar Bangkai Kapal</a></li>
+<li><a href="#kontak">Kotak Request</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div>
+
+<h1 class="fade-up glow-text">
+faunAsik
+</h1>
+
+<h2 class="main-title fade-up delay1">
+Jelajahi Fauna Unik (Edisi: Fauna Akuatik)
+</h2>
+
+<p class="fade-up delay1">
+Semesta menyimpan banyak sekali hal, termasuk fauna, yang mungkin sebagian dari kita belum tahu. Nah di sini, kita bisa berkelana di dunia akuatik lewat bidikan-bidikan kecil yang bisa memanjakanmu, sebagai hal ciptaan Tuhan yang terindah.
+</p>
+
+<a href="#fauna" class="hero-btn fade-up delay2">
+Mulai Jelajahi
+</a>
+
+</div>
+
+</section>
+
+<!-- SLIDER -->
+
+<section class="section" id="fauna">
+
+<h2 class="section-title fade-up">
+Koleksi Fauna Unik Akuatik
+</h2>
+
+<div class="swiper faunaSwiper fade-up delay1">
+
+<div class="swiper-wrapper">
+
+<!-- CARD 1 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/axolotl.webp">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Ambystoma mexicanum
+</span>
+
+<h3>Axolotl</h3>
+
+<p>
+Jenis salamender yang gak mengalami metamorfosis. Sampai dewasa dia hidup di air dan tetap memakai insangnya. Nah yang bikin unik, insangnya berbulu dan menonjol di belakang kepalanya, yang warna merah muda.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/blobfish.jpg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Psychrolutes marcidus
+</span>
+
+<h3>Blobfish</h3>
+
+<p>
+Dapat penghargaan "hewan terjelek di dunia" karena mimik wajahnya seakan cemberut. Ikan ini ditemukan di laut dalam dengan tekanan tinggi dan tulangnya lunak banget. Makanya kenapa pada saat diangkat ke daratan ia mengalami dekompresi jadi kayak meleleh gitu.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/batfish.webp">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Ogcocephalus darwini
+</span>
+
+<h3>Red-Lipped Batfish</h3>
+
+<p>
+Bibirnya merah merona dan punya sirip serupa kaki untuk berjalan di dasar laut, terutama di wilayah Kepulauan Galapagos. Bibirnya yang merah seakan membuat ekspresinya kayak "judes" gitu.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/fangtooth.jpeg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Anoplogaster cornuta
+</span>
+
+<h3>Fangtooth</h3>
+
+<p>
+Hidup di laut dalam 5 km dan jarang sekali terlihat. Punya gigi taring yang menjulang paling panjang. Ia gragas memrburu krustasea, cephalopoda, dan ikan lainnya selama muat di mulut. 
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 5 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/giantisopod.webp">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Bathynomus giganteus
+</span>
+
+<h3>Giant Isopod</h3>
+
+<p>
+Mirip kutu tapi versi raksasa. Dia adalah krustasea laut yang gigantisme. Hidup pada kedalaman 150 hingga 2000 meter. Mereka pemakan bangkai dan punya peran krusial dalam rantai ekosistem bawah laut. 
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 6 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/anglerfish.jpg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Melanocetus johnsonii
+</span>
+
+<h3>Humpback Anglerfish</h3>
+
+<p>
+Tidak ada yang tahu pasti ukurannya. Namun, ikan monster ini diprediksi ukurannya bisa lebih besar dari manusia. Dia punya semacam antena (umpan bioluminescent di ujung punggung) untuk menarik mangsa. Dan yang berburu itu justru betina karena ukurannya berkali-kali lebih besar. Yang jantan dapat upah (nutrisi) dari pasanangan betinanya.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 7 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/tembus.jpg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Enypniastes eximia
+</span>
+
+<h3>Teripang Fantasia</h3>
+
+<p>
+Kebanyakan teripang gak bisa berenang, tapi gak berlaku buat yang satu ini. Dia bahkan menyelam ke dasar laut buat cari makan. Dijuluki "monster ayam tanpa kepala" dan pertama kali ditemukan di Teluk Meksiko.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 8 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/yeti.jpg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Kiwa hirsuta
+</span>
+
+<h3>Kepiting Yeti</h3>
+
+<p>
+Ilmuwan meyakini kepiting ini buta. Dia punya banyak bulu untuk detofikasi mineral-mineral beracun sebelum ia makan.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 9 -->
+
+<div class="swiper-slide">
+
+<div class="card">
+
+<div class="card-image">
+<img src="img/ufo.jpg">
+</div>
+
+<div class="card-content">
+
+<span class="tag">
+Coronate medusa
+</span>
+
+<h3>Ubur-Ubur Atolla</h3>
+
+<p>
+Estetik banget bentuknya, mirip batu kemilau yang di cincin. Nah, cahaya kemilau itu bisa berkedip saat ada serangan predator. Gunanya apa? Untuk menarik perhatian predator lainnya untuk memangsa yang lagi gangguin ubur-uburnya. Jujur cerdas sih.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="swiper-button-next"></div>
+<div class="swiper-button-prev"></div>
+
+<!-- BULLET -->
+
+<div class="swiper-pagination"></div>
+
+</div>
+
+</section>
+
+<!-- INFO -->
+
+<section class="section" id="tentang">
+
+<h2 class="section-title fade-up">
+Situs Bangkai Kapal Tenggelam Bikin Rugi atau Untung?
+</h2>
+
+<div class="info-grid">
+
+<div class="info-box fade-up">
+<h3>Jadi Habitat</h3>
+
+<p>
+Studi mengatakan bahwa bangkai kapal bukan sekadar artefak semata. Banyak makhluk laut yang jadiin itu sebagau habitat. Kok bisa? Jadi organisme mikroskopis  membentuk biofilm di permukaan bangkainya. Nah lapisan ini cocok bagi karang dan spons untuk tumbuh. Banyak juga ikan kecil yang sembunyi di celah bangkai untuk menghindar dsari serangan predator.
+</p>
+</div>
+
+<div class="info-box fade-up delay1">
+<h3>Memperkaya Biodiversitas</h3>
+
+<p>
+Mikroba di bangkai dapat memperkaya pasir hingga radius 200-300 meter. Di atlantik, ikan kerapu yang berdaya jual tinggi banyak berkumpul di sekitar bangkai. Bahkan, cacing tabung yang tumbuh pada struktur organik bangkai, kayak kayu dan kertas, dapat menghasilkan energi kimia karena simbiosis bakyterinya.
+</p>
+</div>
+
+<div class="info-box fade-up delay2">
+<h3>Bisa Jadi Polutan</h3>
+
+<p>
+Nah ini kerugiannya, kapal yang tenggelam bisa merusak habitat alami dan jadi polutan. Bangkai kapal yang mengandung besi bisa menekan pertumbuhan karang dan justru meningkatkan ledakan populasi alga.
+</p>
+</div>
+
+<div class="info-box fade-up delay3">
+<h3>Sarangnya Spesies Invasif</h3>
+
+<p>
+Berkembangnya spesies invasif bisa mengancam ekosistem lokal. MIsal, karang cangkir di bangkai kapal Perang Dunia 2 serta sejenis anemon invasif yang dapat mengancam terumbu karang aslinya.
+</div>
+
+</div>
+
+<!-- FORM -->
+
+<div class="form-section fade-up" id="kontak">
+
+<h2>
+Kotak Request Fauna
+</h2>
+
+<p>
+Kasih aku saran, kritik, atau kalau kalian mau request fauna unik yang pengen ditambahkan ke dalam website ini, boleh banget langsung tulis di bawah.
+</p>
+
+<form>
+
+<input type="text" placeholder="Nama Lengkap">
+
+<input type="email" placeholder="Email">
+
+<textarea rows="7" placeholder="Tulis saran, kritik, atau request fauna..."></textarea>
+
+<button type="submit">
+Kirim Pesan
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>
+faunAsik
+</h3>
+
+<p>
+Copyright © 2026 faunAsik. All Rights Reserved.
+</p>
+
+<p>
+Designed & Developed by Gavin Farras (gvfrsy@gmail.com)
+</p>
+
+<p>
+References: Science News, Nature, Mongabay, BBC
+</p>
+
+</footer>
+
+<script>
+
+const slider = document.getElementById('slider');
+
+function slideLeft(){
+slider.scrollBy({
+left:-400,
+behavior:'smooth'
+});
+}
+
+function slideRight(){
+slider.scrollBy({
+left:400,
+behavior:'smooth'
+});
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+
+var swiper = new Swiper(".faunaSwiper", {
+
+loop:true,
+
+speed:900,
+
+centeredSlides:true,
+
+grabCursor:true,
+
+spaceBetween:30,
+
+pagination:{
+el:".swiper-pagination",
+clickable:true,
+},
+
+navigation:{
+nextEl:".swiper-button-next",
+prevEl:".swiper-button-prev",
+},
+
+breakpoints:{
+
+0:{
+slidesPerView:1,
+spaceBetween:20,
+},
+
+768:{
+slidesPerView:2,
+spaceBetween:25,
+},
+
+1200:{
+slidesPerView:3,
+spaceBetween:30,
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
